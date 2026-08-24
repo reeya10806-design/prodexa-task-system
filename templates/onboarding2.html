@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Task Setup</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#fafafa;
+}
+
+.container{
+display:flex;
+height:100vh;
+}
+
+.left{
+flex:1;
+display:flex;
+flex-direction:column;
+justify-content:center;
+padding-left:120px;
+}
+
+.title{
+font-size:32px;
+margin-bottom:20px;
+}
+
+.option{
+border:1px solid #ddd;
+padding:15px;
+border-radius:8px;
+margin-bottom:10px;
+width:350px;
+cursor:pointer;
+}
+
+.option:hover{
+border-color:#0ea5e9;
+}
+
+.right{
+flex:1;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+img{
+width:380px;
+}
+.progress-container{
+display:flex;
+align-items:center;
+margin-bottom:30px;
+}
+
+.step{
+width:18px;
+height:18px;
+border-radius:50%;
+background:#cbd5e1;
+}
+
+.step.active{
+background:#0ea5e9;
+}
+
+.line{
+height:3px;
+width:80px;
+background:#cbd5e1;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<div class="progress-container">
+    <div class="step active"></div>
+    <div class="line"></div>
+    <div class="step active"></div>
+</div>
+
+<h1 class="title">How do you currently manage tasks?</h1>
+
+<div class="option" onclick="finish()">I write them on paper</div>
+<div class="option" onclick="finish()">I use another task app</div>
+<div class="option" onclick="finish()">I use a calendar</div>
+<div class="option" onclick="finish()">I try to remember them</div>
+
+</div>
+
+<div class="right">
+
+<img src="/static/checklist.png">
+
+</div>
+
+</div>
+
+<script>
+
+function finish(){
+window.location.href="/dashboard"
+}
+
+</script>
+
+</body>
+</html>

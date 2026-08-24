@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Prodexa • Smart Task Management</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='landing.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+    </div>
+
+    <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/login">Login</a>
+        <a href="/register" class="btn btn-primary">Get Started</a>
+    </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="hero-left">
+        <h1>Organize your tasks.<br>Own your time.</h1>
+        <p>Prodexa helps you track deadlines, manage priorities, and stay productive without the chaos.</p>
+
+        <div class="hero-buttons">
+            <a href="/register"><button class="btn btn-primary">Start Free</button></a>
+            <a href="/login"><button class="btn">Login</button></a>
+        </div>
+    </div>
+
+    <!-- DASHBOARD MOCK -->
+    <div class="dashboard-preview-mock">
+        <div class="mock-inner">
+
+            <!-- SIDEBAR -->
+            <div class="mock-sidebar">
+                <div class="mock-nav"></div>
+                <div class="mock-nav"></div>
+                <div class="mock-nav"></div>
+                <div class="mock-nav"></div>
+                <div class="mock-nav"></div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="mock-content">
+
+                <div class="mock-header">
+                    <div class="mock-title"></div>
+                    <div class="mock-btn"></div>
+                </div>
+
+                <div class="mock-stats">
+                    <div class="stat blue"></div>
+                    <div class="stat green"></div>
+                </div>
+
+                <div class="task high"></div>
+                <div class="task medium"></div>
+                <div class="task low"></div>
+                <div class="task medium"></div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features">
+
+    <div class="features-grid">
+
+        <div class="feature-card" style="border-color:#2563eb;">
+            <div class="icon" style="background:#eff6ff;">📋</div>
+            <h3>Task Management</h3>
+            <p>Create, organize, and manage tasks efficiently.</p>
+        </div>
+
+        <div class="feature-card" style="border-color:#9333ea;">
+            <div class="icon" style="background:#f5f3ff;">🔥</div>
+            <h3>Priority Tracking</h3>
+            <p>Focus on what matters with priority labels.</p>
+        </div>
+
+        <div class="feature-card" style="border-color:#16a34a;">
+            <div class="icon" style="background:#f0fdf4;">📅</div>
+            <h3>Deadlines</h3>
+            <p>Never miss important deadlines again.</p>
+        </div>
+
+        <div class="feature-card" style="border-color:#f97316;">
+            <div class="icon" style="background:#fff7ed;">📊</div>
+            <h3>Analytics</h3>
+            <p>Understand your productivity patterns.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+
+    <div class="testimonial-card">
+        ⭐⭐⭐⭐⭐
+        <p>"Prodexa completely changed how I manage my studies."</p>
+        <strong>Riya • Student</strong>
+    </div>
+
+    <div class="testimonial-card">
+        ⭐⭐⭐⭐⭐
+        <p>"Clean UI and super easy to use."</p>
+        <strong>Arjun • Developer</strong>
+    </div>
+
+    <div class="testimonial-card">
+        ⭐⭐⭐⭐⭐
+        <p>"Finally something that keeps me productive."</p>
+        <strong>Neha • Designer</strong>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div>
+        <h3>Prodexa</h3>
+        <p>Smart task management for students and professionals.</p>
+    </div>
+
+    <div>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="/login">Login</a>
+    </div>
+
+</footer>
+
+</body>
+</html>

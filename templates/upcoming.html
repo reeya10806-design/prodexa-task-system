@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Upcoming • Prodexa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --sidebar-bg: #0f172a;
+    --main-bg: #f8fafc;
+    --primary: #2563eb;
+    --border: #e2e8f0;
+    --text-light: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    display: flex;
+    background: var(--main-bg);
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 25px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px;
+    color: #cbd5f5;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.sidebar a:hover {
+    background: #1e293b;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 25px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* DAY GROUP */
+.day-group {
+    margin-bottom: 25px;
+}
+
+.day-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+/* TASK CARD */
+.task-card {
+    background: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border-left: 3px solid;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.priority-high { border-color: #ef4444; }
+.priority-medium { border-color: #f59e0b; }
+.priority-low { border-color: #22c55e; }
+
+.task-title {
+    font-weight: 600;
+}
+
+.task-meta {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 5px;
+}
+
+/* OVERDUE */
+.overdue {
+    border-left: 3px solid #ef4444;
+    background: #fff1f2;
+}
+
+.empty {
+    color: var(--text-light);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>Prodexa</h2>
+    <a href="/dashboard">Inbox</a>
+    <a href="/today">Today</a>
+    <a href="/upcoming">Upcoming</a>
+    <a href="/completed">Completed</a>
+    <a href="/filters">Filters</a>
+    <a href="/reporting">Reporting</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="title">Upcoming Tasks</div>
+
+    <!-- OVERDUE -->
+    {% if overdue_tasks %}
+    <div class="day-group">
+        <div class="day-title">⚠️ Overdue</div>
+
+        {% for task in overdue_tasks %}
+        <div class="task-card overdue">
+            <div class="task-title">{{ task.title }}</div>
+            <div class="task-meta">📅 {{ task.deadline }}</div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- FUTURE DAYS -->
+    {% for day in days %}
+        {% set day_str = day.strftime('%Y-%m-%d') %}
+        {% if grouped_tasks[day_str] %}
+
+        <div class="day-group">
+
+            <div class="day-title">
+                {{ day.strftime('%A, %d %b') }}
+            </div>
+
+            {% for task in grouped_tasks[day_str] %}
+            <div class="task-card priority-{{ task.priority }}">
+                <div class="task-title">{{ task.title }}</div>
+                <div class="task-meta">
+                    📅 {{ task.deadline }} • {{ task.project or 'General' }}
+                </div>
+            </div>
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+    {% endfor %}
+
+    {% if not overdue_tasks and not grouped_tasks %}
+        <p class="empty">No upcoming tasks 🎉</p>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

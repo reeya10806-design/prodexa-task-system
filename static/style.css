@@ -1,0 +1,149 @@
+/* ================= GLOBAL ================= */
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background: #f8fafc;
+    color: #0f172a;
+}
+
+/* ================= ANIMATIONS ================= */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= CARD HOVER ================= */
+.hover-lift {
+    transition: all 0.25s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+}
+
+/* ================= FORM INPUTS ================= */
+input, textarea, select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #e2e8f0;
+    font-size: 14px;
+    background: white;
+    transition: 0.2s;
+}
+
+input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+/* ================= BUTTON ================= */
+button {
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+}
+
+/* ================= TASK CARD ================= */
+.task-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid;
+    transition: 0.25s;
+}
+
+.task-card:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Priority colors */
+.priority-high { border-color: #ef4444; }
+.priority-medium { border-color: #f59e0b; }
+.priority-low { border-color: #22c55e; }
+
+/* ================= CHECK BUTTON ================= */
+.check-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #cbd5e1;
+    background: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.check-btn:hover {
+    border-color: #2563eb;
+}
+
+.check-btn.done {
+    background: #22c55e;
+    border-color: #22c55e;
+}
+
+/* ================= TASK COMPLETE ANIMATION ================= */
+.task-complete {
+    animation: completeAnim 0.4s ease;
+}
+
+@keyframes completeAnim {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); background: #dcfce7; }
+    100% { transform: scale(1); background: #dcfce7; }
+}
+
+/* ================= BADGES ================= */
+.badge {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.badge.high { background:#fee2e2; color:#991b1b; }
+.badge.medium { background:#fef3c7; color:#92400e; }
+.badge.low { background:#dcfce7; color:#166534; }
+
+/* ================= STAT CARDS ================= */
+.stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+/* ================= LINKS ================= */
+a {
+    text-decoration: none;
+    color: #2563eb;
+}
+
+a:hover {
+    text-decoration: underline;
+}

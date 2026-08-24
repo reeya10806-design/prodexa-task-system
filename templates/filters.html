@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Filters • Prodexa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --sidebar-bg: #0f172a;
+            --main-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: var(--main-bg);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            width: 40px;
+        }
+
+        .nav a {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #cbd5f5;
+            margin-bottom: 6px;
+            transition: 0.2s;
+        }
+
+        .nav a.active,
+        .nav a:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .badge {
+            background: var(--primary);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Filter Panel */
+        .filter-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        input, select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .filter-actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+        }
+
+        /* Task Cards */
+        .tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .task-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-info {
+            max-width: 70%;
+        }
+
+        .task-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .task-meta {
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        .priority {
+            font-size: 12px;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .high { background: #fee2e2; color: #991b1b; }
+        .medium { background: #fef3c7; color: #92400e; }
+        .low { background: #dcfce7; color: #166534; }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .actions a {
+            font-size: 13px;
+            text-decoration: none;
+            color: var(--primary);
+        }
+
+        /* Flash */
+        .flash {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .flash.success { background: #dcfce7; color: #166534; }
+        .flash.error { background: #fee2e2; color: #991b1b; }
+
+        @media (max-width: 700px) {
+            .task-card {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .task-info {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+        <h2>Prodexa</h2>
+    </div>
+
+    <div class="nav">
+        <a href="/dashboard">Inbox <span class="badge">{{ inbox_count }}</span></a>
+        <a href="/today">Today <span class="badge">{{ today_count }}</span></a>
+        <a href="/upcoming">Upcoming</a>
+        <a href="/completed">Completed <span class="badge">{{ done_count }}</span></a>
+        <a href="/filters" class="active">Filters</a>
+        <a href="/calendar">Calendar</a>
+        <a href="/reporting">Reporting</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <div class="title">Filter Tasks</div>
+
+    <!-- Flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Filter Panel -->
+    <div class="filter-card">
+        <form method="POST">
+
+            <div class="filter-grid">
+
+                <div>
+                    <label>Priority</label>
+                    <select name="priority">
+                        <option value="">All</option>
+                        <option value="low" {% if priority == 'low' %}selected{% endif %}>Low</option>
+                        <option value="medium" {% if priority == 'medium' %}selected{% endif %}>Medium</option>
+                        <option value="high" {% if priority == 'high' %}selected{% endif %}>High</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Status</label>
+                    <select name="status">
+                        <option value="">All</option>
+                        <option value="pending" {% if status == 'pending' %}selected{% endif %}>Pending</option>
+                        <option value="done" {% if status == 'done' %}selected{% endif %}>Completed</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>From</label>
+                    <input type="date" name="date_from" value="{{ date_from }}">
+                </div>
+
+                <div>
+                    <label>To</label>
+                    <input type="date" name="date_to" value="{{ date_to }}">
+                </div>
+
+            </div>
+
+            <div class="filter-actions">
+                <button type="submit" class="btn btn-primary">Apply Filters</button>
+                <a href="/filters"><button type="button" class="btn btn-secondary">Reset</button></a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Tasks -->
+    <div class="tasks">
+
+        {% for task in tasks %}
+        <div class="task-card">
+
+            <div class="task-info">
+                <div class="task-title">{{ task.title }}</div>
+                <div class="task-meta">
+                    {{ task.project }} • {{ task.deadline }} • {{ task.status }}
+                </div>
+            </div>
+
+            <div class="actions">
+                <span class="priority {{ task.priority }}">{{ task.priority }}</span>
+                <a href="/edit/{{ task.id }}">Edit</a>
+                <a href="/complete/{{ task.id }}">Done</a>
+                <a href="/delete/{{ task.id }}">Delete</a>
+            </div>
+
+        </div>
+        {% endfor %}
+
+        {% if not tasks %}
+            <p style="color: var(--text-light);">No tasks found for selected filters.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

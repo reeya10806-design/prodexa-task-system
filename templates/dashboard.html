@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard • Prodexa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<style>
+:root {
+    --sidebar-bg: #0f172a;
+    --main-bg: #f8fafc;
+    --primary: #2563eb;
+    --border: #e2e8f0;
+    --text-light: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    display: flex;
+    background: var(--main-bg);
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.workspace {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-bottom: 20px;
+}
+
+.add-btn {
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+    color: white;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.nav a {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #cbd5f5;
+}
+
+.nav a:hover {
+    background: #1e293b;
+}
+
+.nav span {
+    font-size: 12px;
+    background: #2563eb;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 30px;
+}
+
+.page-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    gap: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.stat-text p {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+/* Tasks */
+.tasks {
+    display: flex;
+    flex-direction: column;
+}
+
+.task-card {
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    border-left: 4px solid;
+}
+
+.priority-high { border-color:#ef4444; }
+.priority-medium { border-color:#f59e0b; }
+.priority-low { border-color:#22c55e; }
+
+.task-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.task-title {
+    font-weight: 600;
+}
+
+.task-meta {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.task-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.badge {
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+.badge.high { background:#fee2e2; }
+.badge.medium { background:#fef3c7; }
+.badge.low { background:#dcfce7; }
+
+button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div>
+        <div class="avatar">{{ session.username[0] }}</div>
+        <div>{{ session.username }}</div>
+        <div class="workspace">Personal workspace</div>
+
+        <button class="add-btn" onclick="openModal()">+ Add New Task</button>
+
+        <div class="nav">
+            <a href="/dashboard">📥 Inbox <span>{{ inbox_count }}</span></a>
+            <a href="/today">🌤️ Today <span>{{ today_count }}</span></a>
+            <a href="/upcoming">📆 Upcoming</a>
+            <a href="/filters">🏷️ Filters</a>
+            <a href="/reporting">📊 Reporting</a>
+            <a href="/completed">✅ Completed <span>{{ done_count }}</span></a>
+        </div>
+    </div>
+
+    <div>
+        <a href="#">⚙️ Settings</a>
+        <a href="/logout">🚪 Logout</a>
+    </div>
+</div>
+
+<div class="main">
+
+<div class="page-title">Inbox</div>
+
+<div class="stats">
+    <div class="stat-card hover-lift">
+        <div>📋</div>
+        <div class="stat-text"><p>{{ inbox_count }}</p><span>Total</span></div>
+    </div>
+
+    <div class="stat-card hover-lift">
+        <div>⏳</div>
+        <div class="stat-text"><p>{{ today_count }}</p><span>Today</span></div>
+    </div>
+
+    <div class="stat-card hover-lift">
+        <div>✅</div>
+        <div class="stat-text"><p>{{ done_count }}</p><span>Done</span></div>
+    </div>
+
+    <div class="stat-card hover-lift">
+        <div>🔥</div>
+        <div class="stat-text"><p>{{ inbox_count - done_count }}</p><span>Pending</span></div>
+    </div>
+</div>
+
+<div class="tasks">
+
+{% for task in tasks %}
+<div class="task-card hover-lift priority-{{ task.priority }}">
+
+<div class="task-left">
+
+<!-- COMPLETE -->
+<form method="POST" action="/complete/{{ task.id }}" style="display:inline;">
+    <button type="submit" class="check-btn {% if task.status == 'Completed' %}done{% endif %}"></button>
+</form>
+
+<div>
+    <div class="task-title">{{ task.title }}</div>
+    <div class="task-meta">📅 {{ task.deadline or 'No date' }}</div>
+</div>
+
+</div>
+
+<div class="task-right">
+
+<span class="badge {{ task.priority }}">{{ task.priority }}</span>
+
+<a href="/edit/{{ task.id }}">✏️</a>
+
+<!-- DELETE (FIXED) -->
+<form method="POST" action="/delete/{{ task.id }}" style="display:inline;">
+    <button type="submit" onclick="return confirm('Delete this task?')">🗑</button>
+</form>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+<script>
+function openModal() {
+    document.getElementById("modal").style.display = "flex";
+}
+</script>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+
+</body>
+</html>

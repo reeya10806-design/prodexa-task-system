@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calendar • Prodexa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --sidebar-bg: #0f172a;
+    --main-bg: #f8fafc;
+    --primary: #2563eb;
+    --border: #e2e8f0;
+    --text-light: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    display: flex;
+    background: var(--main-bg);
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: white;
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 25px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 10px;
+    color: #cbd5f5;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.sidebar a:hover {
+    background: #1e293b;
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 25px;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+/* CALENDAR GRID */
+.calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.day {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    min-height: 120px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.day-header {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.task {
+    font-size: 12px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+/* Priority colors */
+.task.high { background:#fee2e2; color:#991b1b; }
+.task.medium { background:#fef3c7; color:#92400e; }
+.task.low { background:#dcfce7; color:#166534; }
+
+.today {
+    border: 2px solid var(--primary);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>Prodexa</h2>
+    <a href="/dashboard">Inbox</a>
+    <a href="/today">Today</a>
+    <a href="/upcoming">Upcoming</a>
+    <a href="/completed">Completed</a>
+    <a href="/filters">Filters</a>
+    <a href="/reporting">Reporting</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="title">Calendar View</div>
+
+    <div class="calendar">
+
+        {% for day in days %}
+        <div class="day {% if day.strftime('%Y-%m-%d') == current_date %}today{% endif %}">
+            
+            <div class="day-header">
+                {{ day.strftime('%d %b') }}
+            </div>
+
+            {% for task in grouped_tasks[day.strftime('%Y-%m-%d')] %}
+                <div class="task {{ task.priority }}">
+                    {{ task.title }}
+                </div>
+            {% endfor %}
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporting • Prodexa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --sidebar-bg: #0f172a;
+            --main-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --text-dark: #0f172a;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        body {
+            display: flex;
+            background: var(--main-bg);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            color: white;
+            padding: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .logo img {
+            width: 40px;
+        }
+
+        .nav a {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #cbd5f5;
+            margin-bottom: 6px;
+            transition: 0.2s;
+        }
+
+        .nav a.active,
+        .nav a:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        .badge {
+            background: var(--primary);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .card .value {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        /* Charts */
+        .charts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .chart-card {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .chart-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 900px) {
+            .charts {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Flash */
+        .flash {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .flash.success { background: #dcfce7; color: #166534; }
+        .flash.error { background: #fee2e2; color: #991b1b; }
+    </style>
+</head>
+
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+        <h2>Prodexa</h2>
+    </div>
+
+    <div class="nav">
+        <a href="/dashboard">Inbox <span class="badge">{{ inbox_count }}</span></a>
+        <a href="/today">Today <span class="badge">{{ today_count }}</span></a>
+        <a href="/upcoming">Upcoming</a>
+        <a href="/completed">Completed <span class="badge">{{ done_count }}</span></a>
+        <a href="/filters">Filters</a>
+        <a href="/calendar">Calendar</a>
+        <a href="/reporting" class="active">Reporting</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- Main -->
+<div class="main">
+
+    <div class="topbar">
+        <div class="title">Analytics Dashboard</div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="card">
+            <h3>Total Tasks</h3>
+            <div class="value">{{ total }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Completed</h3>
+            <div class="value">{{ done }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Pending</h3>
+            <div class="value">{{ pending }}</div>
+        </div>
+
+        <div class="card">
+            <h3>High Priority</h3>
+            <div class="value">{{ high }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Medium Priority</h3>
+            <div class="value">{{ medium }}</div>
+        </div>
+
+        <div class="card">
+            <h3>Low Priority</h3>
+            <div class="value">{{ low }}</div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="charts">
+
+        <div class="chart-card">
+            <div class="chart-title">Task Completion</div>
+            <canvas id="completionChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <div class="chart-title">Priority Breakdown</div>
+            <canvas id="priorityChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+    // Completion Chart
+    const completionChart = new Chart(document.getElementById('completionChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Completed', 'Pending'],
+            datasets: [{
+                data: [{{ done }}, {{ pending }}],
+                backgroundColor: ['#22c55e', '#ef4444'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Priority Chart
+    const priorityChart = new Chart(document.getElementById('priorityChart'), {
+        type: 'bar',
+        data: {
+            labels: ['High', 'Medium', 'Low'],
+            datasets: [{
+                label: 'Tasks',
+                data: [{{ high }}, {{ medium }}, {{ low }}],
+                backgroundColor: ['#ef4444', '#f59e0b', '#22c55e'],
+                borderRadius: 6
+            }]
+        },
+        options: {
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

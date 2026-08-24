@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login • Prodexa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #2563eb;
+    --border: #e2e8f0;
+    --text-light: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+}
+
+/* ================= LEFT PANEL ================= */
+.left {
+    flex: 1;
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+.left-inner {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    width: 40px;
+}
+
+.logo h2 {
+    font-family: 'Sora', sans-serif;
+}
+
+/* Text */
+.title {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+/* Step cards */
+.card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+/* Checklist */
+.checklist {
+    margin-bottom: 20px;
+}
+
+.checklist div {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* Button */
+.btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+}
+
+/* Form */
+.form {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+
+input {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+.link {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.link a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+/* Error */
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* ================= RIGHT PANEL ================= */
+.right {
+    flex: 1;
+    position: relative;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+}
+
+/* dot grid */
+.right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+    opacity: 0.3;
+}
+
+.right-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Quote */
+.quote {
+    font-size: 22px;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+/* Mock card */
+.mock-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    color: black;
+    margin-bottom: 20px;
+}
+
+/* top dots */
+.mock-top {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.red { background: #ef4444; }
+.yellow { background: #f59e0b; }
+.green { background: #22c55e; }
+
+/* tasks */
+.mock-task {
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    border-left: 3px solid;
+}
+
+.t1 { width: 70%; border-color: #ef4444; }
+.t2 { width: 55%; border-color: #f59e0b; }
+.t3 { width: 80%; border-color: #22c55e; }
+.t4 { width: 60%; border-color: #3b82f6; }
+
+/* Features */
+.features {
+    margin-top: 20px;
+}
+
+.features div {
+    margin-bottom: 10px;
+}
+
+/* Bottom text */
+.bottom {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #cbd5f5;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .right {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT -->
+<div class="left">
+    <div class="left-inner">
+
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}">
+            <h2>Prodexa</h2>
+        </div>
+
+        <div class="title">Welcome back</div>
+        <div class="subtitle">Sign in to your workspace</div>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <!-- STEP 1 -->
+        <div class="card" id="step1">
+            <div class="checklist">
+                <div>✔ Stay organized</div>
+                <div>✔ Track deadlines</div>
+                <div>✔ Boost productivity</div>
+            </div>
+
+            <button class="btn btn-primary" onclick="showForm()">Let's go!</button>
+        </div>
+
+        <!-- STEP 2 -->
+        <form method="POST" class="form card" id="step2">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button class="btn btn-primary">Sign In</button>
+
+            <div class="link">
+                Don't have an account? <a href="/register">Register</a>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+    <div class="right-content">
+
+        <div class="quote">
+            “The secret of getting ahead is getting started.”
+        </div>
+
+        <div class="mock-card">
+
+            <div class="mock-top">
+                <div class="dot red"></div>
+                <div class="dot yellow"></div>
+                <div class="dot green"></div>
+            </div>
+
+            <div class="mock-task t1"></div>
+            <div class="mock-task t2"></div>
+            <div class="mock-task t3"></div>
+            <div class="mock-task t4"></div>
+
+        </div>
+
+        <div class="features">
+            <div>✅ Track your tasks</div>
+            <div>📊 Visualize progress</div>
+            <div>📅 Never miss a deadline</div>
+        </div>
+
+        <div class="bottom">
+            Trusted by students & professionals
+        </div>
+
+    </div>
+</div>
+
+<script>
+function showForm() {
+    document.getElementById("step1").style.display = "none";
+    document.getElementById("step2").style.display = "flex";
+}
+</script>
+
+</body>
+</html>

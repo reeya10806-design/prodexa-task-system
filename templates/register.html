@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Register • Prodexa</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --primary: #2563eb;
+    --border: #e2e8f0;
+    --text-light: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT PANEL */
+.left {
+    flex: 1;
+    background: white;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.logo img {
+    width: 40px;
+}
+
+.title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+input {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    font-size: 14px;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+
+button {
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, #2563eb, #3b82f6);
+    color: white;
+}
+
+.login-link {
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.login-link a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.error {
+    color: #ef4444;
+    font-size: 14px;
+}
+
+/* RIGHT PANEL */
+.right {
+    flex: 1;
+    position: relative;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #7c3aed 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    overflow: hidden;
+}
+
+/* dot grid overlay */
+.right::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.3;
+}
+
+.right-content {
+    position: relative;
+    z-index: 1;
+}
+
+.right h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.feature {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.feature span {
+    font-size: 20px;
+}
+
+.quote {
+    margin-top: 30px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+    }
+
+    .right {
+        display: none;
+    }
+
+    .left {
+        padding: 40px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LEFT -->
+<div class="left">
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+        <h2>Prodexa</h2>
+    </div>
+
+    <div class="title">Create your account</div>
+    <div class="subtitle">Start managing your tasks smarter and faster</div>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="email" name="email" placeholder="Email address" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <div class="login-link">
+        Already have an account? <a href="/login">Login</a>
+    </div>
+
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+    <div class="right-content">
+
+        <h2>Why Prodexa?</h2>
+
+        <div class="feature">
+            <span>📋</span>
+            <p>Organize all your tasks in one place</p>
+        </div>
+
+        <div class="feature">
+            <span>🔥</span>
+            <p>Focus on high-priority work</p>
+        </div>
+
+        <div class="feature">
+            <span>📅</span>
+            <p>Track deadlines effortlessly</p>
+        </div>
+
+        <div class="feature">
+            <span>📊</span>
+            <p>Analyze your productivity</p>
+        </div>
+
+        <div class="quote">
+            “Stay productive. Stay ahead.”
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

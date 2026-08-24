@@ -1,0 +1,323 @@
+:root {
+    --primary: #2563eb;
+    --bg: #f8fafc;
+    --text-dark: #0f172a;
+    --text-light: #64748b;
+    --border: #e2e8f0;
+}
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text-dark);
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    width: 36px;
+}
+
+.nav-links a {
+    margin-left: 24px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.btn {
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg,#2563eb,#3b82f6);
+    color: white;
+}
+
+/* ================= HERO ================= */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px 80px 60px 80px;
+    background: linear-gradient(270deg,#eff6ff,#f0f9ff,#f8fafc);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.hero-left {
+    max-width: 520px;
+}
+
+.hero-left h1 {
+    font-size: 44px;
+    margin-bottom: 16px;
+}
+
+.hero-left p {
+    color: var(--text-light);
+    margin-bottom: 24px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+}
+
+/* ================= DASHBOARD MOCK ================= */
+.dashboard-preview-mock {
+    width: 520px;
+    height: 340px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.18);
+    position: relative;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: perspective(1000px) rotateY(-8deg) rotateX(3deg) translateY(0px);
+    }
+    50% {
+        transform: perspective(1000px) rotateY(-8deg) rotateX(3deg) translateY(-8px);
+    }
+    100% {
+        transform: perspective(1000px) rotateY(-8deg) rotateX(3deg) translateY(0px);
+    }
+}
+
+/* INNER */
+.mock-inner {
+    display: flex;
+    height: 100%;
+}
+
+/* SIDEBAR */
+.mock-sidebar {
+    width: 140px;
+    background: #0f172a;
+    padding: 14px;
+}
+
+.mock-nav {
+    height: 10px;
+    background: #334155;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    width: 80%;
+}
+
+/* CONTENT */
+.mock-content {
+    flex: 1;
+    background: #f8fafc;
+    padding: 16px;
+}
+
+/* HEADER */
+.mock-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.mock-title {
+    width: 80px;
+    height: 12px;
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+.mock-btn {
+    width: 100px;
+    height: 24px;
+    background: #2563eb;
+    border-radius: 20px;
+}
+
+/* STATS */
+.mock-stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.stat {
+    height: 50px;
+    flex: 1;
+    border-radius: 10px;
+}
+
+.stat.blue { background: #bfdbfe; }
+.stat.green { background: #bbf7d0; }
+
+/* TASKS */
+.task {
+    height: 40px;
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    border-left: 4px solid;
+    display: flex;
+    align-items: center;
+    padding: 10px;
+}
+
+.task::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+    margin-right: 10px;
+}
+
+.task.high { border-color: #ef4444; }
+.task.medium { border-color: #f59e0b; }
+.task.low { border-color: #22c55e; }
+
+/* ================= FEATURES ================= */
+.features {
+    padding: 60px 80px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 20px;
+}
+
+.feature-card {
+    background: white;
+    padding: 28px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    border-top: 3px solid;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* ICON */
+.icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+/* ================= TESTIMONIAL ================= */
+.testimonials {
+    padding: 60px 80px;
+    background: white;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 20px;
+}
+
+.testimonial-card {
+    padding: 20px;
+    border-left: 3px solid var(--primary);
+}
+
+/* ================= PRICING ================= */
+.pricing {
+    padding: 60px 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+    gap: 20px;
+}
+
+.pricing-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pricing-card ul {
+    margin: 20px 0;
+    list-style: none;
+}
+
+.pricing-card ul li {
+    margin-bottom: 10px;
+}
+
+.pricing-card ul li::before {
+    content: "✓ ";
+    color: #22c55e;
+}
+
+/* PRO */
+.pricing-card.popular {
+    background: #0f172a;
+    color: white;
+    box-shadow: 0 0 40px rgba(37,99,235,0.3);
+    margin-top: -16px;
+}
+
+.pricing-card.popular ul li::before {
+    color: #60a5fa;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: #0f172a;
+    color: white;
+    padding: 40px 80px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .navbar, .features, .pricing, .footer {
+        padding: 20px;
+    }
+}
